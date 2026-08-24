@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Envoi d'Email Django</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-6 relative z-10">
+    <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">📧 Envoyer un Email</h2>
+    <form method="POST" id="emailForm" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Adresses Email (séparées par une virgule)</label>
+        <input type="text" name="emails" placeholder="ex: user1@gmail.com, user2@gmail.com"
+          required
+          class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300 focus:outline-none">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Message</label>
+        <textarea name="message" rows="4" required
+          class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300 focus:outline-none"></textarea>
+      </div>
+      <button type="submit"
+        class="w-full py-2 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Envoyer</button>
+    </form>
+    <div id="result" class="mt-4 text-center"></div>
+  </div>
+
+  <!-- Loader plein écran -->
+  <div id="loader" class="fixed inset-0 bg-blue-900 bg-opacity-60 flex items-center justify-center hidden z-50">
+    <div class="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("emailForm");
+    const loader = document.getElementById("loader");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loader.classList.remove("hidden");
+      result.textContent = "";
+
+      const formData = new FormData(form);
+      const response = await fetch("", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
+      
+      loader.classList.add("hidden");
+      result.textContent = data.message;
+    });
+  </script>
+</body>
+</html>
